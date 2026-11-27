@@ -19,4 +19,4 @@ Content-Type: application/json
 
 ### users
 GET http://127.0.0.1:3000/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsImlkIjoxLCJpYXQiOjE3ODE3MjE0ODYsImV4cCI6MTc4MTgwNzg4Nn0.BQWzf8wiVWwejPFStftBh1pGRJghBMXaAj_S2zeWVIw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRhdmlkQGV4YW1wbGUuY29tIiwiaWQiOjIsImlhdCI6MTc5NTc0OTY4NSwiZXhwIjoxNzk1NzUwNTY1fQ.R8V-PFpzWxknfln1WC5aRCGI-iWrpgtb9NLhgONkuz0

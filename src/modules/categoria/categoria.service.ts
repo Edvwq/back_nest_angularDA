@@ -7,27 +7,30 @@ import { Categoria } from './entities/categoria.entity';
 @Injectable()
 export class CategoriaService {
   constructor(@Inject('CATEGORIA_REPOSITORY') private categoriaRepository: Repository<Categoria>){}
-  create(createCategoriaDto: CreateCategoriaDto) {
-    return 'This action adds a new categoria';
+  async create(createCategoriaDto: CreateCategoriaDto) {
+    const categoria = this.categoriaRepository.create(createCategoriaDto);
+    return await this.categoriaRepository.save(categoria);
   }
 
   async findAll(){
     return await this.categoriaRepository.find();
   }
 
-  //findAll() {
-  //  return `This action returns all categoria`;
-  //}
-
-  findOne(id: number) {
-    return `This action returns a #${id} categoria`;
+  async findOne(id: number) {
+    return await this.categoriaRepository.findOneBy({ id });
   }
 
-  update(id: number, updateCategoriaDto: UpdateCategoriaDto) {
-    return `This action updates a #${id} categoria`;
+  async update(id: number, updateCategoriaDto: UpdateCategoriaDto) {
+    await this.categoriaRepository.update(id, updateCategoriaDto);
+    return await this.categoriaRepository.findOneBy({ id });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} categoria`;
+  async remove(id: number) {
+    const categoria = await this.categoriaRepository.findOneBy({ id });
+    if (!categoria) {
+      return { deleted: false };
+    }
+    await this.categoriaRepository.remove(categoria);
+    return { deleted: true };
   }
 }

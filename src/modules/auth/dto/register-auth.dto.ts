@@ -1,15 +1,10 @@
-import { IsEmail, IsNotEmpty, MaxLength, MinLength } from "class-validator";
-import { User } from "../interfaces/user.interface";
+import { ApiProperty, PartialType } from "@nestjs/swagger";
+import { IsNotEmpty } from "class-validator";
+import { LoginAuthDto } from "./login-auth.dto";
 
-export class LoginAuthDto implements User {
-
+export class RegisterAuthDto extends PartialType(LoginAuthDto){
+    @ApiProperty({ description: 'Nombre de usuario', example: 'prueba' })
     @IsNotEmpty()
-    @IsEmail()
-    email!: string;
-    @MinLength(6)
-    @MaxLength(25)
-    @IsNotEmpty()
-    password!: string;
-
+    name!: string;
 
 }

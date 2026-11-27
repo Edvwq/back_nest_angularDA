@@ -6,12 +6,12 @@ export class Categoria {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
-  nombre: string;
+  @Column({type: 'varchar', length: 50})
+  nombre:string;
 
-  @Column()
-  detalle: string;
+  @Column({type:'text', nullable:true})  //con esto permitimos que el campo sea nulo
+  detalle:string;
 
-  @OneToMany(() => Producto, (prod) => prod.categoria)
-  producto: Producto[];
+  @OneToMany(()=>Producto, (prod)=>prod.categoria)
+  producto:Producto[]
 }
