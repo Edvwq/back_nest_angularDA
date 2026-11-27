@@ -6,13 +6,16 @@ import { Categoria } from './entities/categoria.entity';
 
 @Injectable()
 export class CategoriaService {
-  constructor(@Inject('CATEGORIA_REPOSITORY') private categoriaRepository: Repository<Categoria>){}
+  constructor(
+    @Inject('CATEGORIA_REPOSITORY')
+    private categoriaRepository: Repository<Categoria>,
+  ) {}
   async create(createCategoriaDto: CreateCategoriaDto) {
     const categoria = this.categoriaRepository.create(createCategoriaDto);
     return await this.categoriaRepository.save(categoria);
   }
 
-  async findAll(){
+  async findAll() {
     return await this.categoriaRepository.find();
   }
 

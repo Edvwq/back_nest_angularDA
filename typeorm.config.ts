@@ -12,7 +12,7 @@ config({
 export default new DataSource({
     type:'postgres',
     host:process.env.HOST,
-    port: +(process.env.PORT ?? 5432),
+    port: +(process.env.PORT_DB ?? process.env.PORT ?? 5432),
     username: process.env.USERNAME,
     password: process.env.PASSWORD,
     database: process.env.DATABASE,

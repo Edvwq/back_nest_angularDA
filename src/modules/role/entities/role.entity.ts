@@ -1,6 +1,12 @@
-import { User } from "../../users/entities/user.entity";
+import { User } from '../../users/entities/user.entity';
 //import { User } from "src/modules/users/entities/user.entity";
-import { Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
+import {
+  Column,
+  Entity,
+  JoinTable,
+  ManyToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('roles')
 export class Role {
